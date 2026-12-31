@@ -1,0 +1,215 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://game/shade.gd" id="1_shade"]
+[ext_resource type="Material" path="res://materials/shade.tres" id="2_shade"]
+[ext_resource type="Material" path="res://materials/eye.tres" id="3_eye"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.4
+height = 1.6
+
+[sub_resource type="SphereMesh" id="torso"]
+radius = 0.42
+height = 1.2
+radial_segments = 7
+rings = 4
+
+[sub_resource type="SphereMesh" id="head"]
+radius = 0.27
+height = 0.5
+radial_segments = 7
+rings = 4
+
+[sub_resource type="CylinderMesh" id="horn"]
+top_radius = 0.0
+bottom_radius = 0.08
+height = 0.35
+radial_segments = 4
+rings = 0
+
+[sub_resource type="SphereMesh" id="eye"]
+radius = 0.055
+height = 0.08
+radial_segments = 6
+rings = 3
+
+[sub_resource type="CylinderMesh" id="arm"]
+top_radius = 0.07
+bottom_radius = 0.025
+height = 1.15
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="leg"]
+top_radius = 0.1
+bottom_radius = 0.04
+height = 0.7
+radial_segments = 5
+rings = 0
+
+[sub_resource type="ParticleProcessMaterial" id="trail"]
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 30.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.6
+gravity = Vector3(0, 0.4, 0)
+scale_min = 0.6
+scale_max = 1.3
+
+[sub_resource type="StandardMaterial3D" id="wisp_mat"]
+shading_mode = 0
+albedo_color = Color(0.45, 0.8, 0.85, 1)
+
+[sub_resource type="BoxMesh" id="wisp"]
+material = SubResource("wisp_mat")
+size = Vector3(0.09, 0.09, 0.09)
+
+[sub_resource type="ParticleProcessMaterial" id="dust"]
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(0, 1, 0)
+spread = 70.0
+initial_velocity_min = 0.8
+initial_velocity_max = 1.6
+gravity = Vector3(0, -2, 0)
+scale_min = 0.8
+scale_max = 1.6
+
+[sub_resource type="StandardMaterial3D" id="puff_mat"]
+shading_mode = 0
+albedo_color = Color(0.3, 0.22, 0.36, 1)
+
+[sub_resource type="SphereMesh" id="puff"]
+material = SubResource("puff_mat")
+radius = 0.12
+height = 0.2
+radial_segments = 5
+rings = 2
+
+[node name="Shade" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+floor_max_angle = 0.9
+floor_snap_length = 0.5
+script = ExtResource("1_shade")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.8, 0)
+shape = SubResource("shape")
+
+[node name="Trail" type="GPUParticles3D" parent="."]
+position = Vector3(0, 1.1, 0)
+emitting = false
+amount = 14
+lifetime = 0.9
+process_material = SubResource("trail")
+draw_pass_1 = SubResource("wisp")
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+position = Vector3(0, 0.1, 0)
+emitting = false
+amount = 10
+lifetime = 0.7
+process_material = SubResource("dust")
+draw_pass_1 = SubResource("puff")
+
+[node name="Telltale" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1, 0)
+unit_size = 6.0
+max_distance = 40.0
+bus = &"SFX"
+
+[node name="Figure" type="Node3D" parent="."]
+
+[node name="Body" type="Node3D" parent="Figure"]
+position = Vector3(0, 0.95, 0)
+rotation = Vector3(-0.35, 0, 0)
+
+[node name="Torso" type="MeshInstance3D" parent="Figure/Body"]
+mesh = SubResource("torso")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="Head" type="MeshInstance3D" parent="Figure/Body"]
+position = Vector3(0, 0.55, -0.22)
+mesh = SubResource("head")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="HornL" type="MeshInstance3D" parent="Figure/Body"]
+position = Vector3(0.14, 0.8, -0.18)
+rotation = Vector3(0.3, 0, -0.4)
+mesh = SubResource("horn")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="HornR" type="MeshInstance3D" parent="Figure/Body"]
+position = Vector3(-0.14, 0.8, -0.18)
+rotation = Vector3(0.3, 0, 0.4)
+mesh = SubResource("horn")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="EyeL" type="MeshInstance3D" parent="Figure/Body"]
+position = Vector3(0.1, 0.58, -0.46)
+mesh = SubResource("eye")
+surface_material_override/0 = ExtResource("3_eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="Figure/Body"]
+position = Vector3(-0.1, 0.58, -0.46)
+mesh = SubResource("eye")
+surface_material_override/0 = ExtResource("3_eye")
+
+[node name="Snout" type="MeshInstance3D" parent="Figure/Body"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.48, -0.62)
+mesh = SubResource("horn")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="SpineA" type="MeshInstance3D" parent="Figure/Body"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 0.45, 0.25)
+mesh = SubResource("horn")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="SpineB" type="MeshInstance3D" parent="Figure/Body"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 0.87, 0.5, 0, -0.5, 0.87, 0, 0.15, 0.38)
+mesh = SubResource("horn")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="ShoulderL" type="MeshInstance3D" parent="Figure/Body"]
+visible = false
+transform = Transform3D(0.8, 0, 0, 0, 0.6, 0, 0, 0, 0.8, 0.42, 0.32, -0.05)
+mesh = SubResource("torso")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="ShoulderR" type="MeshInstance3D" parent="Figure/Body"]
+visible = false
+transform = Transform3D(0.8, 0, 0, 0, 0.6, 0, 0, 0, 0.8, -0.42, 0.32, -0.05)
+mesh = SubResource("torso")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="ArmL" type="Node3D" parent="Figure"]
+position = Vector3(0.36, 1.3, -0.15)
+
+[node name="Arm" type="MeshInstance3D" parent="Figure/ArmL"]
+position = Vector3(0, -0.55, 0)
+mesh = SubResource("arm")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="ArmR" type="Node3D" parent="Figure"]
+position = Vector3(-0.36, 1.3, -0.15)
+
+[node name="Arm" type="MeshInstance3D" parent="Figure/ArmR"]
+position = Vector3(0, -0.55, 0)
+mesh = SubResource("arm")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="LegL" type="MeshInstance3D" parent="Figure"]
+position = Vector3(0.18, 0.35, 0.05)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("2_shade")
+
+[node name="LegR" type="MeshInstance3D" parent="Figure"]
+position = Vector3(-0.18, 0.35, 0.05)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("2_shade")

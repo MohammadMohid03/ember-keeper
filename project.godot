@@ -1,0 +1,123 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Ember Keeper"
+run/main_scene="res://scenes/Title.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://icon.svg"
+config/quit_on_go_back=false
+
+[autoload]
+
+Scenarios="*res://game/scenarios.gd"
+Sfx="*res://game/sfx.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[editor]
+
+movie_writer/video_quality=0.9
+
+[gui]
+
+theme/custom="res://ui/theme.tres"
+theme/custom_font="res://assets/ui/font_future.res"
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="keeper"
+3d_physics/layer_3="shades"
+
+[shader_globals]
+
+light_0={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+light_1={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+light_2={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+light_3={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+light_4={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+light_5={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+light_6={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+light_7={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+moon_dir={
+"type": "vec3",
+"value": Vector3(0.45, -0.55, 0.7)
+}
+fog_color={
+"type": "vec3",
+"value": Vector3(0.24, 0.15, 0.31)
+}
+fog_near={
+"type": "float",
+"value": 22.0
+}
+fog_far={
+"type": "float",
+"value": 150.0
+}
+dawn={
+"type": "float",
+"value": 0.0
+}
+storm={
+"type": "float",
+"value": 0.0
+}
+storm_flash={
+"type": "float",
+"value": 0.0
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true

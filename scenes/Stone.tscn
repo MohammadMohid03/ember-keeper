@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/pickup.gd" id="1_pickup"]
+[ext_resource type="Material" path="res://materials/stone.tres" id="2_stone"]
+[ext_resource type="Material" path="res://materials/eye.tres" id="3_glint"]
+
+[sub_resource type="SphereMesh" id="stone"]
+radius = 0.26
+height = 0.36
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="glint"]
+radius = 0.07
+height = 0.16
+radial_segments = 4
+rings = 2
+
+[node name="Stone" type="Node3D"]
+script = ExtResource("1_pickup")
+kind = "stone"
+
+[node name="Stone" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.14, 0)
+rotation = Vector3(0.2, 0.4, 0.1)
+mesh = SubResource("stone")
+surface_material_override/0 = ExtResource("2_stone")
+
+[node name="Glint" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.75, 0)
+mesh = SubResource("glint")
+surface_material_override/0 = ExtResource("3_glint")

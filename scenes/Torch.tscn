@@ -1,0 +1,83 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://game/torch.gd" id="1_torch"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_wood"]
+[ext_resource type="Material" path="res://materials/dark_cloth.tres" id="3_dark"]
+[ext_resource type="Material" path="res://materials/flame_outer.tres" id="4_outer"]
+[ext_resource type="Material" path="res://materials/flame_inner.tres" id="5_inner"]
+
+[sub_resource type="CylinderMesh" id="post"]
+top_radius = 0.07
+bottom_radius = 0.1
+height = 1.9
+radial_segments = 6
+rings = 0
+
+[sub_resource type="CylinderMesh" id="bowl"]
+top_radius = 0.22
+bottom_radius = 0.1
+height = 0.2
+radial_segments = 6
+rings = 0
+
+[sub_resource type="CylinderMesh" id="flame"]
+top_radius = 0.0
+bottom_radius = 0.2
+height = 0.65
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="flame_inner"]
+top_radius = 0.0
+bottom_radius = 0.11
+height = 0.4
+radial_segments = 5
+rings = 0
+
+[sub_resource type="ParticleProcessMaterial" id="sparks"]
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, 1, 0)
+spread = 18.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, -0.4, 0)
+
+[sub_resource type="BoxMesh" id="spark"]
+material = ExtResource("5_inner")
+size = Vector3(0.05, 0.05, 0.05)
+
+[node name="Torch" type="Node3D"]
+script = ExtResource("1_torch")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, 0)
+mesh = SubResource("post")
+surface_material_override/0 = ExtResource("2_wood")
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0, 1.95, 0)
+
+[node name="Bowl" type="MeshInstance3D" parent="Head"]
+mesh = SubResource("bowl")
+surface_material_override/0 = ExtResource("3_dark")
+
+[node name="Flames" type="Node3D" parent="Head"]
+position = Vector3(0, 0.1, 0)
+
+[node name="Main" type="MeshInstance3D" parent="Head/Flames"]
+position = Vector3(0, 0.3, 0)
+mesh = SubResource("flame")
+surface_material_override/0 = ExtResource("4_outer")
+
+[node name="Core" type="MeshInstance3D" parent="Head/Flames"]
+position = Vector3(0, 0.2, 0)
+mesh = SubResource("flame_inner")
+surface_material_override/0 = ExtResource("5_inner")
+
+[node name="Sparks" type="GPUParticles3D" parent="Head"]
+position = Vector3(0, 0.3, 0)
+amount = 6
+lifetime = 0.9
+process_material = SubResource("sparks")
+draw_pass_1 = SubResource("spark")

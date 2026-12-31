@@ -1,0 +1,9 @@
+.godot/
+/Build/
+/Logs/
+/android/
+*.translation
+.DS_Store
+.env
+*.keystore
+*.jks

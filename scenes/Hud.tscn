@@ -1,0 +1,368 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/hud.gd" id="1_hud"]
+
+[ext_resource type="Script" path="res://game/move_stick.gd" id="2_stick"]
+
+[ext_resource type="Script" path="res://game/look_pad.gd" id="3_look"]
+
+[ext_resource type="Script" path="res://game/action_button.gd" id="4_button"]
+
+[ext_resource type="Script" path="res://game/carry_slots.gd" id="5_slots"]
+
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="6_vignette"]
+
+[ext_resource type="Script" path="res://game/build_card.gd" id="7_card"]
+[ext_resource type="Script" path="res://game/cost_tag.gd" id="12_cost"]
+[ext_resource type="Script" path="res://game/storm_view.gd" id="13_storm"]
+[ext_resource type="Script" path="res://game/vitals.gd" id="8_vitals"]
+[ext_resource type="Script" path="res://game/night_clock.gd" id="9_clock"]
+[ext_resource type="Script" path="res://game/iris.gd" id="10_iris"]
+[ext_resource type="Shader" path="res://shaders/iris.gdshader" id="11_iris"]
+
+[sub_resource type="ShaderMaterial" id="vignette"]
+shader = ExtResource("6_vignette")
+shader_parameter/strength = 0.0
+shader_parameter/tint = Color(0.48, 0.18, 0.35, 1)
+
+[sub_resource type="ShaderMaterial" id="iris"]
+shader = ExtResource("11_iris")
+
+[sub_resource type="StyleBoxFlat" id="ribbon"]
+content_margin_left = 44.0
+content_margin_top = 10.0
+content_margin_right = 44.0
+content_margin_bottom = 10.0
+bg_color = Color(0.169, 0.118, 0.247, 0.82)
+skew = Vector2(0.35, 0)
+
+[sub_resource type="StyleBoxFlat" id="tray"]
+content_margin_left = 26.0
+content_margin_top = 16.0
+content_margin_right = 26.0
+content_margin_bottom = 14.0
+bg_color = Color(0.169, 0.118, 0.247, 0.94)
+border_width_top = 8
+border_color = Color(0.949, 0.361, 0.165, 1)
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Vignette" type="ColorRect" parent="."]
+material = SubResource("vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Safe" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LookPad" type="Control" parent="Safe"]
+layout_mode = 1
+anchor_left = 0.42
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("3_look")
+
+[node name="MoveStick" type="Control" parent="Safe"]
+layout_mode = 1
+anchor_top = 0.22
+anchor_right = 0.42
+anchor_bottom = 1.0
+script = ExtResource("2_stick")
+
+[node name="Vitals" type="Control" parent="Safe"]
+layout_mode = 1
+offset_right = 640.0
+offset_bottom = 230.0
+mouse_filter = 2
+script = ExtResource("8_vitals")
+
+[node name="NightClock" type="Control" parent="Safe"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -310.0
+offset_right = 310.0
+offset_bottom = 124.0
+mouse_filter = 2
+script = ExtResource("9_clock")
+
+[node name="StormView" type="Control" parent="Safe"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("13_storm")
+
+[node name="GoalLabel" type="Label" parent="Safe"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 142.0
+offset_bottom = 142.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+text = "KEEP THE FIRE BURNING UNTIL DAWN"
+horizontal_alignment = 1
+
+[node name="StoryLine" type="Label" parent="Safe"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 200.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.976, 0.851, 0.627, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("ribbon")
+horizontal_alignment = 1
+
+[node name="CarrySlots" type="Control" parent="Safe"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -112.0
+offset_right = 170.0
+mouse_filter = 2
+script = ExtResource("5_slots")
+
+[node name="FeedButton" type="Button" parent="Safe"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -480.0
+offset_top = -200.0
+offset_right = -280.0
+offset_bottom = 0.0
+theme_override_font_sizes/font_size = 30
+text = "FEED FIRE"
+script = ExtResource("4_button")
+glyph = &"flame"
+hot = true
+
+[node name="BrandButton" type="Button" parent="Safe"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -480.0
+offset_right = 0.0
+offset_bottom = -280.0
+theme_override_font_sizes/font_size = 27
+text = "LIGHT BRAND"
+script = ExtResource("4_button")
+glyph = &"brand"
+hot = false
+
+[node name="GatherButton" type="Button" parent="Safe"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -260.0
+offset_right = 0.0
+offset_bottom = 0.0
+theme_override_font_sizes/font_size = 38
+text = "GATHER"
+script = ExtResource("4_button")
+glyph = &"hand"
+hot = true
+
+[node name="BuildButton" type="Button" parent="Safe"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -420.0
+offset_right = -240.0
+offset_bottom = -230.0
+theme_override_font_sizes/font_size = 30
+text = "BUILD"
+script = ExtResource("4_button")
+glyph = &"build"
+hot = false
+
+[node name="BuildCard" type="PanelContainer" parent="Safe"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1500.0
+offset_top = 268.0
+offset_right = -420.0
+offset_bottom = 540.0
+theme_override_styles/panel = SubResource("tray")
+script = ExtResource("7_card")
+ridges = 0.0
+
+[node name="Box" type="HBoxContainer" parent="Safe/BuildCard"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Here" type="VBoxContainer" parent="Safe/BuildCard/Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="Fire" type="VBoxContainer" parent="Safe/BuildCard/Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="Heading" type="Label" parent="Safe/BuildCard/Box/Here"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.647, 0.192, 1)
+theme_override_font_sizes/font_size = 28
+text = "BUILD HERE"
+horizontal_alignment = 1
+
+[node name="Options" type="HBoxContainer" parent="Safe/BuildCard/Box/Here"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TorchBox" type="VBoxContainer" parent="Safe/BuildCard/Box/Here/Options"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TorchButton" type="Button" parent="Safe/BuildCard/Box/Here/Options/TorchBox"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+text = "TORCH"
+theme_override_font_sizes/font_size = 28
+script = ExtResource("4_button")
+round_token = false
+glyph = &"torch"
+
+[node name="TorchCost" type="Control" parent="Safe/BuildCard/Box/Here/Options/TorchBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("12_cost")
+
+[node name="WallBox" type="VBoxContainer" parent="Safe/BuildCard/Box/Here/Options"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WallButton" type="Button" parent="Safe/BuildCard/Box/Here/Options/WallBox"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+text = "WALL"
+theme_override_font_sizes/font_size = 28
+script = ExtResource("4_button")
+round_token = false
+glyph = &"wall"
+
+[node name="WallCost" type="Control" parent="Safe/BuildCard/Box/Here/Options/WallBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("12_cost")
+
+[node name="CraftHeading" type="Label" parent="Safe/BuildCard/Box/Fire"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.647, 0.192, 1)
+theme_override_font_sizes/font_size = 28
+text = "AT THE FIRE"
+horizontal_alignment = 1
+
+[node name="Craft" type="HBoxContainer" parent="Safe/BuildCard/Box/Fire"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="AxeBox" type="VBoxContainer" parent="Safe/BuildCard/Box/Fire/Craft"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AxeButton" type="Button" parent="Safe/BuildCard/Box/Fire/Craft/AxeBox"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+text = "AXE"
+theme_override_font_sizes/font_size = 28
+script = ExtResource("4_button")
+round_token = false
+glyph = &"axe"
+
+[node name="AxeCost" type="Control" parent="Safe/BuildCard/Box/Fire/Craft/AxeBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("12_cost")
+
+[node name="PickBox" type="VBoxContainer" parent="Safe/BuildCard/Box/Fire/Craft"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PickButton" type="Button" parent="Safe/BuildCard/Box/Fire/Craft/PickBox"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+text = "PICK"
+theme_override_font_sizes/font_size = 28
+script = ExtResource("4_button")
+round_token = false
+glyph = &"pick"
+
+[node name="PickCost" type="Control" parent="Safe/BuildCard/Box/Fire/Craft/PickBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("12_cost")
+
+[node name="HearthBox" type="VBoxContainer" parent="Safe/BuildCard/Box/Fire/Craft"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HearthButton" type="Button" parent="Safe/BuildCard/Box/Fire/Craft/HearthBox"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+text = "HEARTH"
+theme_override_font_sizes/font_size = 28
+script = ExtResource("4_button")
+round_token = false
+glyph = &"hearth"
+
+[node name="HearthCost" type="Control" parent="Safe/BuildCard/Box/Fire/Craft/HearthBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("12_cost")
+
+[node name="PauseButton" type="Button" parent="Safe"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_bottom = 150.0
+theme_override_font_sizes/font_size = 24
+text = "PAUSE"
+script = ExtResource("4_button")
+glyph = &"pause"
+
+[node name="Iris" type="ColorRect" parent="."]
+material = SubResource("iris")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("10_iris")

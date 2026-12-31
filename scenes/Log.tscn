@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/pickup.gd" id="1_pickup"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_wood"]
+[ext_resource type="Material" path="res://materials/eye.tres" id="3_glint"]
+
+[sub_resource type="CylinderMesh" id="log"]
+top_radius = 0.13
+bottom_radius = 0.15
+height = 1.0
+radial_segments = 7
+rings = 0
+
+[sub_resource type="CylinderMesh" id="branch"]
+top_radius = 0.03
+bottom_radius = 0.05
+height = 0.35
+radial_segments = 5
+rings = 0
+
+[sub_resource type="SphereMesh" id="glint"]
+radius = 0.07
+height = 0.16
+radial_segments = 4
+rings = 2
+
+[node name="Log" type="Node3D"]
+script = ExtResource("1_pickup")
+kind = "wood"
+
+[node name="Log" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.13, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("log")
+surface_material_override/0 = ExtResource("2_wood")
+
+[node name="Branch" type="MeshInstance3D" parent="."]
+position = Vector3(0.18, 0.3, 0)
+rotation = Vector3(0.5, 0, -0.6)
+mesh = SubResource("branch")
+surface_material_override/0 = ExtResource("2_wood")
+
+[node name="Glint" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.75, 0)
+mesh = SubResource("glint")
+surface_material_override/0 = ExtResource("3_glint")

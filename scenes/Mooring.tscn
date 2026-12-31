@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Material" path="res://materials/trunk.tres" id="1_dark"]
+[ext_resource type="Material" path="res://materials/coat.tres" id="2_paint"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="3_wood"]
+
+[sub_resource type="CylinderMesh" id="post"]
+top_radius = 0.16
+bottom_radius = 0.2
+height = 1.6
+radial_segments = 6
+rings = 0
+
+[sub_resource type="TorusMesh" id="rope"]
+inner_radius = 0.18
+outer_radius = 0.26
+rings = 8
+ring_segments = 4
+
+[sub_resource type="BoxMesh" id="plank"]
+size = Vector3(0.5, 0.08, 2.2)
+
+[sub_resource type="BoxMesh" id="stripe"]
+size = Vector3(0.52, 0.09, 0.4)
+
+[node name="Mooring" type="Node3D"]
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.97, -0.24, 0, 0.24, 0.97, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("post")
+surface_material_override/0 = ExtResource("1_dark")
+
+[node name="Rope" type="MeshInstance3D" parent="."]
+position = Vector3(-0.12, 1.1, 0)
+mesh = SubResource("rope")
+surface_material_override/0 = ExtResource("3_wood")
+
+[node name="Plank" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, 1.2, 0.06, 0.8)
+mesh = SubResource("plank")
+surface_material_override/0 = ExtResource("3_wood")
+
+[node name="PaintedBand" type="MeshInstance3D" parent="Plank"]
+position = Vector3(0, 0.01, -0.6)
+mesh = SubResource("stripe")
+surface_material_override/0 = ExtResource("2_paint")

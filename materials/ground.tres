@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/flat_layer.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/night_dark = Color(0.11, 0.075, 0.19, 1)
+shader_parameter/night_lit = Color(0.17, 0.2, 0.3, 1)
+shader_parameter/warm_dark = Color(0.62, 0.22, 0.17, 1)
+shader_parameter/warm_lit = Color(0.95, 0.5, 0.2, 1)
+shader_parameter/sand_height = 1.05
+shader_parameter/sand_night_dark = Color(0.2, 0.14, 0.27, 1)
+shader_parameter/sand_night_lit = Color(0.33, 0.27, 0.4, 1)
+shader_parameter/sand_warm_dark = Color(0.85, 0.46, 0.23, 1)
+shader_parameter/sand_warm_lit = Color(0.98, 0.85, 0.63, 1)
+shader_parameter/fog_amount = 1.0
+shader_parameter/sway = 0.0

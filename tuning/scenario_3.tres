@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="NightTuning" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/night_tuning.gd" id="1_tuning"]
+[ext_resource type="Resource" path="res://tuning/shades/brute.tres" id="2_brute"]
+
+[resource]
+script = ExtResource("1_tuning")
+night_number = 2
+night_seconds = 240.0
+start_line = "SECOND NIGHT. THEY KNOW WHERE I SLEEP NOW."
+dawn_line = "ANOTHER DAWN. ONE MORE NIGHT, HIS SIGNAL SAYS."
+last_night = false
+fire_max_fuel = 100.0
+fire_start_fuel = 75.0
+fire_burn = 0.7
+log_fuel = 18.0
+light_max_radius = 11.0
+light_min_radius = 2.6
+walk_speed = 4.6
+carry_slow = 0.12
+carry_max = 3
+max_health = 100.0
+heal_rate = 3.0
+gather_range = 2.0
+feed_range = 3.4
+brand_fuel_cost = 4.0
+brand_seconds = 45.0
+brand_radius = 3.2
+scare_radius = 6.5
+scare_cost = 9.0
+torch_seconds = 70.0
+torch_radius = 4.2
+torch_distance_burn = 18.0
+torch_wood = 1
+wall_stone = 1
+start_torches = Array[Vector3]([])
+start_walls = Array[Vector3]([Vector3(-13.5, 4, 1.3), Vector3(4, 14, 0.3)])
+fallen_trees = 4
+boulders = 3
+shade_count = 3
+shade_kinds = Array[Resource]([ExtResource("2_brute")])
+shade_speed = 2.4
+shade_damage = 12.0
+shade_hit_every = 1.4
+shade_notice = 9.5
+shade_notice_bold = 10.0
+shade_bold_speed = 0.5
+start_logs = 4
+start_stones = 4
+driftwood_every = 16.0
+driftwood_max = 6
+storms = Array[Vector2]([Vector2(75, 55)])

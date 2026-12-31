@@ -1,0 +1,145 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://game/lighthouse.gd" id="1_lh"]
+[ext_resource type="Shader" path="res://shaders/flat_layer.gdshader" id="2_flat"]
+[ext_resource type="Material" path="res://materials/rock.tres" id="3_rock"]
+[ext_resource type="Material" path="res://materials/flame_inner.tres" id="4_lamp"]
+[ext_resource type="Material" path="res://materials/eye.tres" id="5_flash"]
+[ext_resource type="AudioStream" path="res://assets/audio/fs_77699_Two-Bells-Ship-Time.wav" id="6_bell"]
+
+[sub_resource type="ShaderMaterial" id="tower_cream"]
+render_priority = 0
+shader = ExtResource("2_flat")
+shader_parameter/night_dark = Color(0.32, 0.27, 0.4, 1)
+shader_parameter/night_lit = Color(0.55, 0.5, 0.62, 1)
+shader_parameter/warm_dark = Color(0.32, 0.27, 0.4, 1)
+shader_parameter/warm_lit = Color(0.55, 0.5, 0.62, 1)
+shader_parameter/fog_amount = 0.45
+shader_parameter/sway = 0.0
+
+[sub_resource type="ShaderMaterial" id="tower_band"]
+render_priority = 0
+shader = ExtResource("2_flat")
+shader_parameter/night_dark = Color(0.3, 0.08, 0.14, 1)
+shader_parameter/night_lit = Color(0.5, 0.13, 0.2, 1)
+shader_parameter/warm_dark = Color(0.3, 0.08, 0.14, 1)
+shader_parameter/warm_lit = Color(0.5, 0.13, 0.2, 1)
+shader_parameter/fog_amount = 0.45
+shader_parameter/sway = 0.0
+
+[sub_resource type="CylinderMesh" id="islet"]
+top_radius = 9.0
+bottom_radius = 16.0
+height = 5.0
+radial_segments = 7
+rings = 0
+
+[sub_resource type="CylinderMesh" id="tower_low"]
+top_radius = 2.3
+bottom_radius = 2.9
+height = 8.0
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="tower_band_mesh"]
+top_radius = 2.0
+bottom_radius = 2.3
+height = 4.0
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="tower_top"]
+top_radius = 1.7
+bottom_radius = 2.0
+height = 6.0
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="gallery"]
+top_radius = 2.4
+bottom_radius = 2.4
+height = 0.4
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="cap"]
+top_radius = 0.2
+bottom_radius = 1.9
+height = 2.0
+radial_segments = 8
+rings = 0
+
+[sub_resource type="SphereMesh" id="lamp"]
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="PrismMesh" id="beam"]
+left_to_right = 0.5
+size = Vector3(3.0, 1.0, 60.0)
+
+[sub_resource type="SphereMesh" id="flash"]
+radius = 3.2
+height = 6.4
+radial_segments = 8
+rings = 4
+
+[node name="Lighthouse" type="Node3D"]
+script = ExtResource("1_lh")
+
+[node name="Islet" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.0, 0)
+mesh = SubResource("islet")
+surface_material_override/0 = ExtResource("3_rock")
+
+[node name="Tower" type="Node3D" parent="."]
+position = Vector3(0, 1.5, 0)
+
+[node name="Low" type="MeshInstance3D" parent="Tower"]
+position = Vector3(0, 4, 0)
+mesh = SubResource("tower_low")
+surface_material_override/0 = SubResource("tower_cream")
+
+[node name="Band" type="MeshInstance3D" parent="Tower"]
+position = Vector3(0, 10, 0)
+mesh = SubResource("tower_band_mesh")
+surface_material_override/0 = SubResource("tower_band")
+
+[node name="Top" type="MeshInstance3D" parent="Tower"]
+position = Vector3(0, 15, 0)
+mesh = SubResource("tower_top")
+surface_material_override/0 = SubResource("tower_cream")
+
+[node name="Gallery" type="MeshInstance3D" parent="Tower"]
+position = Vector3(0, 18.2, 0)
+mesh = SubResource("gallery")
+surface_material_override/0 = SubResource("tower_band")
+
+[node name="Cap" type="MeshInstance3D" parent="Tower"]
+position = Vector3(0, 21.4, 0)
+mesh = SubResource("cap")
+surface_material_override/0 = SubResource("tower_band")
+
+[node name="Lamp" type="Node3D" parent="Tower"]
+position = Vector3(0, 19.4, 0)
+
+[node name="Glow" type="MeshInstance3D" parent="Tower/Lamp"]
+mesh = SubResource("lamp")
+surface_material_override/0 = ExtResource("4_lamp")
+
+[node name="Beam" type="Node3D" parent="Tower/Lamp"]
+
+[node name="Ray" type="MeshInstance3D" parent="Tower/Lamp/Beam"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+mesh = SubResource("beam")
+surface_material_override/0 = ExtResource("4_lamp")
+
+[node name="Flash" type="MeshInstance3D" parent="Tower/Lamp"]
+mesh = SubResource("flash")
+surface_material_override/0 = ExtResource("5_flash")
+
+[node name="Bell" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_bell")
+volume_db = -6.0
+bus = &"Ambience"

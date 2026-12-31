@@ -1,0 +1,137 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/ui/font_future.res" id="1_font"]
+
+[sub_resource type="StyleBoxFlat" id="btn_normal"]
+skew = Vector2(0.12, 0)
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.29, 0.17, 0.35, 0.97)
+border_width_bottom = 8
+border_color = Color(0.478, 0.184, 0.353, 1)
+
+[sub_resource type="StyleBoxFlat" id="btn_hover"]
+skew = Vector2(0.12, 0)
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.25, 0.16, 0.33, 0.95)
+border_width_bottom = 8
+border_color = Color(0.949, 0.361, 0.165, 1)
+
+[sub_resource type="StyleBoxFlat" id="btn_pressed"]
+skew = Vector2(0.12, 0)
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+bg_color = Color(0.949, 0.361, 0.165, 1)
+border_width_top = 4
+border_color = Color(0.969, 0.647, 0.192, 1)
+
+[sub_resource type="StyleBoxFlat" id="btn_disabled"]
+skew = Vector2(0.12, 0)
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.12, 0.08, 0.18, 0.6)
+
+[sub_resource type="StyleBoxEmpty" id="focus"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 48.0
+content_margin_top = 40.0
+content_margin_right = 48.0
+content_margin_bottom = 40.0
+bg_color = Color(0.169, 0.118, 0.247, 0.96)
+border_width_top = 10
+border_color = Color(0.949, 0.361, 0.165, 1)
+
+[sub_resource type="StyleBoxFlat" id="bar_bg"]
+bg_color = Color(0.11, 0.07, 0.16, 0.85)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(0.969, 0.647, 0.192, 1)
+
+[sub_resource type="StyleBoxFlat" id="slider"]
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.11, 0.07, 0.16, 1)
+
+[sub_resource type="StyleBoxFlat" id="slider_fill"]
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.969, 0.647, 0.192, 1)
+
+[sub_resource type="StyleBoxFlat" id="primary"]
+skew = Vector2(0.12, 0)
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.949, 0.361, 0.165, 1)
+border_width_bottom = 8
+border_color = Color(0.969, 0.647, 0.192, 1)
+
+[sub_resource type="StyleBoxFlat" id="primary_pressed"]
+skew = Vector2(0.12, 0)
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+bg_color = Color(0.969, 0.647, 0.192, 1)
+
+[sub_resource type="Gradient" id="knob_ramp"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5, 0.94)
+colors = PackedColorArray(0.949, 0.361, 0.165, 1, 0.976, 0.851, 0.627, 1, 0.976, 0.851, 0.627, 0)
+
+[sub_resource type="GradientTexture2D" id="knob"]
+gradient = SubResource("knob_ramp")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 40
+Button/colors/font_color = Color(0.976, 0.851, 0.627, 1)
+Button/colors/font_hover_color = Color(0.976, 0.851, 0.627, 1)
+Button/colors/font_pressed_color = Color(0.169, 0.118, 0.247, 1)
+Button/colors/font_focus_color = Color(0.976, 0.851, 0.627, 1)
+Button/colors/font_disabled_color = Color(0.976, 0.851, 0.627, 0.35)
+Button/font_sizes/font_size = 44
+Button/styles/normal = SubResource("btn_normal")
+Button/styles/hover = SubResource("btn_hover")
+Button/styles/pressed = SubResource("btn_pressed")
+Button/styles/disabled = SubResource("btn_disabled")
+Button/styles/focus = SubResource("focus")
+Label/colors/font_color = Color(0.976, 0.851, 0.627, 1)
+Label/colors/font_shadow_color = Color(0.07, 0.04, 0.11, 0.8)
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 4
+Label/font_sizes/font_size = 40
+PanelContainer/styles/panel = SubResource("panel")
+Panel/styles/panel = SubResource("panel")
+ProgressBar/styles/background = SubResource("bar_bg")
+ProgressBar/styles/fill = SubResource("bar_fill")
+ProgressBar/colors/font_color = Color(0, 0, 0, 0)
+HSlider/styles/slider = SubResource("slider")
+HSlider/styles/grabber_area = SubResource("slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("slider_fill")
+HSlider/icons/grabber = SubResource("knob")
+HSlider/icons/grabber_highlight = SubResource("knob")
+HSlider/icons/grabber_disabled = SubResource("knob")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/colors/font_color = Color(0.169, 0.118, 0.247, 1)
+PrimaryButton/colors/font_hover_color = Color(0.169, 0.118, 0.247, 1)
+PrimaryButton/colors/font_focus_color = Color(0.169, 0.118, 0.247, 1)
+PrimaryButton/styles/normal = SubResource("primary")
+PrimaryButton/styles/hover = SubResource("primary")
+PrimaryButton/styles/pressed = SubResource("primary_pressed")

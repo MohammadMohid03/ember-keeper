@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/title.gd" id="1_title"]
+
+[ext_resource type="PackedScene" path="res://scenes/TitleWorld.tscn" id="2_world"]
+
+[ext_resource type="Script" path="res://game/poster_panel.gd" id="5_poster"]
+
+[ext_resource type="Script" path="res://game/night_card.gd" id="6_card"]
+
+[ext_resource type="Script" path="res://game/embers.gd" id="7_embers"]
+
+[ext_resource type="Script" path="res://game/iris.gd" id="8_iris"]
+
+[ext_resource type="Shader" path="res://shaders/iris.gdshader" id="9_iris"]
+
+[ext_resource type="PackedScene" path="res://scenes/SettingsPanel.tscn" id="3_settings"]
+
+[ext_resource type="Script" path="res://game/star_row.gd" id="4_stars"]
+
+[sub_resource type="ShaderMaterial" id="iris"]
+shader = ExtResource("9_iris")
+
+[node name="Title" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="World" parent="." instance=ExtResource("2_world")]
+
+[node name="Embers" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("7_embers")
+
+[node name="Logo" type="Control" parent="."]
+layout_mode = 1
+offset_left = 120.0
+offset_top = 90.0
+offset_right = 1220.0
+offset_bottom = 500.0
+mouse_filter = 2
+
+[node name="Ember" type="Label" parent="Logo"]
+layout_mode = 0
+offset_top = 0.0
+offset_right = 1100.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0.949, 0.361, 0.165, 1)
+theme_override_font_sizes/font_size = 190
+theme_override_constants/shadow_offset_y = 10
+text = "EMBER"
+
+[node name="Keeper" type="Label" parent="Logo"]
+layout_mode = 0
+offset_top = 170.0
+offset_right = 1100.0
+offset_bottom = 370.0
+theme_override_colors/font_color = Color(0.976, 0.851, 0.627, 1)
+theme_override_font_sizes/font_size = 150
+theme_override_constants/shadow_offset_y = 10
+text = "KEEPER"
+
+[node name="Tagline" type="Label" parent="Logo"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 350.0
+offset_right = 1000.0
+offset_bottom = 400.0
+theme_override_colors/font_color = Color(0.976, 0.851, 0.627, 1)
+theme_override_font_sizes/font_size = 34
+text = "KEEP THE FIRE ALIVE UNTIL DAWN"
+
+[node name="Menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 130.0
+offset_top = -450.0
+offset_right = 650.0
+offset_bottom = -110.0
+theme_override_constants/separation = 34
+
+[node name="PlayButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(480, 150)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 64
+text = "PLAY"
+
+[node name="SettingsButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(480, 120)
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="Dim" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.07, 0.045, 0.11, 0.6)
+
+[node name="NightSelect" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -760.0
+offset_top = -400.0
+offset_right = 760.0
+offset_bottom = 400.0
+script = ExtResource("5_poster")
+ridges = 0.24
+
+[node name="Box" type="VBoxContainer" parent="NightSelect"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Heading" type="Label" parent="NightSelect/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.647, 0.192, 1)
+theme_override_font_sizes/font_size = 52
+text = "CHOOSE A NIGHT"
+horizontal_alignment = 1
+
+[node name="Nights" type="HBoxContainer" parent="NightSelect/Box"]
+layout_mode = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Night1" type="VBoxContainer" parent="NightSelect/Box/Nights"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="NightSelect/Box/Nights/Night1"]
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "NIGHT 1"
+script = ExtResource("6_card")
+number = 1
+
+[node name="Stars" type="Control" parent="NightSelect/Box/Nights/Night1"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+script = ExtResource("4_stars")
+
+[node name="Note" type="Label" parent="NightSelect/Box/Nights/Night1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "NOT YET SURVIVED"
+horizontal_alignment = 1
+
+[node name="Night2" type="VBoxContainer" parent="NightSelect/Box/Nights"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="NightSelect/Box/Nights/Night2"]
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "NIGHT 2"
+script = ExtResource("6_card")
+number = 2
+
+[node name="Stars" type="Control" parent="NightSelect/Box/Nights/Night2"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+script = ExtResource("4_stars")
+
+[node name="Note" type="Label" parent="NightSelect/Box/Nights/Night2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "LOCKED"
+horizontal_alignment = 1
+
+[node name="Night3" type="VBoxContainer" parent="NightSelect/Box/Nights"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="NightSelect/Box/Nights/Night3"]
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "NIGHT 3"
+script = ExtResource("6_card")
+number = 3
+
+[node name="Stars" type="Control" parent="NightSelect/Box/Nights/Night3"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+script = ExtResource("4_stars")
+
+[node name="Note" type="Label" parent="NightSelect/Box/Nights/Night3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "LOCKED"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="NightSelect/Box"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "BACK"
+
+[node name="SettingsPanel" parent="." instance=ExtResource("3_settings")]
+layout_mode = 1
+
+[node name="Confirm" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -220.0
+offset_right = 480.0
+offset_bottom = 220.0
+script = ExtResource("5_poster")
+
+[node name="Box" type="VBoxContainer" parent="Confirm"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 40
+
+[node name="Question" type="Label" parent="Confirm/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "QUIT EMBER KEEPER?"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Confirm/Box"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 40
+
+[node name="YesButton" type="Button" parent="Confirm/Box/Buttons"]
+custom_minimum_size = Vector2(320, 130)
+layout_mode = 2
+text = "YES"
+
+[node name="NoButton" type="Button" parent="Confirm/Box/Buttons"]
+custom_minimum_size = Vector2(320, 130)
+layout_mode = 2
+text = "NO"
+
+[node name="Iris" type="ColorRect" parent="."]
+material = SubResource("iris")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("8_iris")

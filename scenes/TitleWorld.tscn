@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Lighthouse.tscn" id="21_lh"]
+[ext_resource type="Script" path="res://game/island.gd" id="3_island"]
+[ext_resource type="Material" path="res://materials/ground.tres" id="4_ground"]
+[ext_resource type="Material" path="res://materials/rock.tres" id="5_rock"]
+[ext_resource type="Material" path="res://materials/leaf.tres" id="6_leaf"]
+[ext_resource type="Material" path="res://materials/trunk.tres" id="7_trunk"]
+[ext_resource type="Material" path="res://materials/ridge.tres" id="8_ridge"]
+[ext_resource type="PackedScene" path="res://scenes/Campfire.tscn" id="9_fire"]
+[ext_resource type="Shader" path="res://shaders/night_sky.gdshader" id="16_sky"]
+[ext_resource type="Shader" path="res://shaders/sea.gdshader" id="17_sea"]
+[ext_resource type="AudioStream" path="res://assets/audio/fs_235428_Calm-Ocean-Breeze-Simulation.wav" id="18_amb"]
+[ext_resource type="Script" path="res://game/title_world.gd" id="1_world"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("16_sky")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 1
+tonemap_mode = 0
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.0
+glow_hdr_threshold = 1.15
+
+[sub_resource type="ShaderMaterial" id="sea_mat"]
+render_priority = 0
+shader = ExtResource("17_sea")
+
+[sub_resource type="PlaneMesh" id="sea_mesh"]
+material = SubResource("sea_mat")
+size = Vector2(600, 600)
+subdivide_width = 60
+subdivide_depth = 60
+
+[node name="TitleWorld" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Island" type="Node3D" parent="."]
+script = ExtResource("3_island")
+grass_material = ExtResource("4_ground")
+rock_material = ExtResource("5_rock")
+leaf_material = ExtResource("6_leaf")
+trunk_material = ExtResource("7_trunk")
+ridge_material = ExtResource("8_ridge")
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.15, 0)
+cast_shadow = 0
+mesh = SubResource("sea_mesh")
+
+[node name="Campfire" parent="." instance=ExtResource("9_fire")]
+
+[node name="Lighthouse" parent="." instance=ExtResource("21_lh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -105)
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_amb")
+volume_db = -4.0
+autoplay = true
+bus = &"Ambience"
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+fov = 50.0
+far = 600.0

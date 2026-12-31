@@ -1,0 +1,296 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/night.gd" id="1_night"]
+[ext_resource type="Resource" path="res://tuning/scenario_1.tres" id="2_t1"]
+[ext_resource type="Resource" path="res://tuning/scenario_2.tres" id="19_t2"]
+[ext_resource type="Resource" path="res://tuning/scenario_3.tres" id="20_t3"]
+[ext_resource type="PackedScene" path="res://scenes/Lighthouse.tscn" id="21_lh"]
+[ext_resource type="PackedScene" path="res://scenes/Boat.tscn" id="22_boat"]
+[ext_resource type="Script" path="res://game/star_row.gd" id="23_stars"]
+[ext_resource type="Script" path="res://game/island.gd" id="3_island"]
+[ext_resource type="Material" path="res://materials/ground.tres" id="4_ground"]
+[ext_resource type="Material" path="res://materials/rock.tres" id="5_rock"]
+[ext_resource type="Material" path="res://materials/leaf.tres" id="6_leaf"]
+[ext_resource type="Material" path="res://materials/trunk.tres" id="7_trunk"]
+[ext_resource type="Material" path="res://materials/ridge.tres" id="8_ridge"]
+[ext_resource type="PackedScene" path="res://scenes/Campfire.tscn" id="9_fire"]
+[ext_resource type="PackedScene" path="res://scenes/Keeper.tscn" id="10_keeper"]
+[ext_resource type="Script" path="res://game/follow_camera.gd" id="11_camera"]
+[ext_resource type="PackedScene" path="res://scenes/Hud.tscn" id="12_hud"]
+[ext_resource type="Script" path="res://game/pause_menu.gd" id="13_pause"]
+[ext_resource type="Script" path="res://game/result_card.gd" id="14_result"]
+[ext_resource type="PackedScene" path="res://scenes/SettingsPanel.tscn" id="15_settings"]
+[ext_resource type="Shader" path="res://shaders/night_sky.gdshader" id="16_sky"]
+[ext_resource type="Shader" path="res://shaders/sea.gdshader" id="17_sea"]
+[ext_resource type="AudioStream" path="res://assets/audio/fs_235428_Calm-Ocean-Breeze-Simulation.wav" id="18_amb"]
+[ext_resource type="Script" path="res://game/poster_panel.gd" id="24_poster"]
+[ext_resource type="PackedScene" path="res://scenes/Storm.tscn" id="25_storm"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("16_sky")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 1
+tonemap_mode = 0
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.0
+glow_hdr_threshold = 1.15
+
+[sub_resource type="ShaderMaterial" id="sea_mat"]
+render_priority = 0
+shader = ExtResource("17_sea")
+
+[sub_resource type="PlaneMesh" id="sea_mesh"]
+material = SubResource("sea_mat")
+size = Vector2(600, 600)
+subdivide_width = 60
+subdivide_depth = 60
+
+[sub_resource type="SphereShape3D" id="arm_shape"]
+radius = 0.3
+
+[sub_resource type="StyleBoxFlat" id="dim"]
+bg_color = Color(0.07, 0.04, 0.11, 0.62)
+
+[node name="Island" type="Node3D"]
+script = ExtResource("1_night")
+tunings = Array[Resource]([ExtResource("2_t1"), ExtResource("19_t2"), ExtResource("20_t3")])
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Island" type="Node3D" parent="."]
+script = ExtResource("3_island")
+grass_material = ExtResource("4_ground")
+rock_material = ExtResource("5_rock")
+leaf_material = ExtResource("6_leaf")
+trunk_material = ExtResource("7_trunk")
+ridge_material = ExtResource("8_ridge")
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.15, 0)
+cast_shadow = 0
+mesh = SubResource("sea_mesh")
+
+[node name="Campfire" parent="." instance=ExtResource("9_fire")]
+
+[node name="Lighthouse" parent="." instance=ExtResource("21_lh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -105)
+
+[node name="Boat" parent="." instance=ExtResource("22_boat")]
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_amb")
+volume_db = -4.0
+autoplay = true
+bus = &"Ambience"
+
+[node name="Pieces" type="Node3D" parent="."]
+
+[node name="Builds" type="Node3D" parent="."]
+
+[node name="Shades" type="Node3D" parent="."]
+
+[node name="Keeper" parent="." instance=ExtResource("10_keeper")]
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("11_camera")
+target_path = NodePath("../Keeper")
+
+[node name="Yaw" type="Node3D" parent="CameraRig"]
+
+[node name="Pitch" type="Node3D" parent="CameraRig/Yaw"]
+rotation = Vector3(-0.42, 0, 0)
+
+[node name="Arm" type="SpringArm3D" parent="CameraRig/Yaw/Pitch"]
+collision_mask = 1
+shape = SubResource("arm_shape")
+spring_length = 7.0
+margin = 0.2
+
+[node name="Camera" type="Camera3D" parent="CameraRig/Yaw/Pitch/Arm"]
+rotation = Vector3(0.12, 0, 0)
+current = true
+fov = 55.0
+far = 600.0
+
+[node name="Storm" parent="." instance=ExtResource("25_storm")]
+
+[node name="Hud" parent="." instance=ExtResource("12_hud")]
+night_path = NodePath("..")
+
+[node name="ResultCard" type="CanvasLayer" parent="."]
+layer = 15
+script = ExtResource("14_result")
+night_path = NodePath("..")
+
+[node name="Dim" type="Panel" parent="ResultCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_styles/panel = SubResource("dim")
+
+[node name="Card" type="PanelContainer" parent="ResultCard"]
+script = ExtResource("24_poster")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -700.0
+offset_top = -380.0
+offset_right = 700.0
+offset_bottom = 380.0
+pivot_offset = Vector2(700, 380)
+
+[node name="Box" type="VBoxContainer" parent="ResultCard/Card"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="Headline" type="Label" parent="ResultCard/Card/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.647, 0.192, 1)
+theme_override_font_sizes/font_size = 92
+text = "DAWN"
+horizontal_alignment = 1
+
+[node name="Line" type="Label" parent="ResultCard/Card/Box"]
+layout_mode = 2
+text = "THE FIRE HELD UNTIL MORNING"
+horizontal_alignment = 1
+
+[node name="Stars" type="Control" parent="ResultCard/Card/Box"]
+visible = false
+custom_minimum_size = Vector2(420, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("23_stars")
+
+[node name="Stat" type="Label" parent="ResultCard/Card/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.976, 0.851, 0.627, 1)
+theme_override_font_sizes/font_size = 48
+text = "FUEL LEFT  0"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="ResultCard/Card/Box"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 40
+
+[node name="NextButton" type="Button" parent="ResultCard/Card/Box/Buttons"]
+theme_type_variation = &"PrimaryButton"
+visible = false
+custom_minimum_size = Vector2(380, 140)
+layout_mode = 2
+text = "NEXT NIGHT"
+
+[node name="RetryButton" type="Button" parent="ResultCard/Card/Box/Buttons"]
+custom_minimum_size = Vector2(380, 140)
+layout_mode = 2
+text = "RETRY"
+
+[node name="TitleButton" type="Button" parent="ResultCard/Card/Box/Buttons"]
+custom_minimum_size = Vector2(380, 140)
+layout_mode = 2
+text = "TITLE"
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+layer = 20
+script = ExtResource("13_pause")
+night_path = NodePath("..")
+hud_path = NodePath("../Hud")
+result_path = NodePath("../ResultCard")
+
+[node name="Dim" type="Panel" parent="PauseMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_styles/panel = SubResource("dim")
+
+[node name="Menu" type="PanelContainer" parent="PauseMenu"]
+script = ExtResource("24_poster")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -360.0
+offset_right = 420.0
+offset_bottom = 360.0
+
+[node name="Box" type="VBoxContainer" parent="PauseMenu/Menu"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 26
+
+[node name="Heading" type="Label" parent="PauseMenu/Menu/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.969, 0.647, 0.192, 1)
+theme_override_font_sizes/font_size = 72
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Menu/Box"]
+theme_type_variation = &"PrimaryButton"
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+text = "RESUME"
+
+[node name="SettingsButton" type="Button" parent="PauseMenu/Menu/Box"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="LeaveButton" type="Button" parent="PauseMenu/Menu/Box"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+text = "LEAVE NIGHT"
+
+[node name="SettingsPanel" parent="PauseMenu" instance=ExtResource("15_settings")]
+
+[node name="Confirm" type="PanelContainer" parent="PauseMenu"]
+script = ExtResource("24_poster")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -220.0
+offset_right = 480.0
+offset_bottom = 220.0
+
+[node name="Box" type="VBoxContainer" parent="PauseMenu/Confirm"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 40
+
+[node name="Question" type="Label" parent="PauseMenu/Confirm/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "LEAVE THIS NIGHT?"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="PauseMenu/Confirm/Box"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 40
+
+[node name="YesButton" type="Button" parent="PauseMenu/Confirm/Box/Buttons"]
+custom_minimum_size = Vector2(320, 130)
+layout_mode = 2
+text = "YES"
+
+[node name="NoButton" type="Button" parent="PauseMenu/Confirm/Box/Buttons"]
+custom_minimum_size = Vector2(320, 130)
+layout_mode = 2
+text = "NO"

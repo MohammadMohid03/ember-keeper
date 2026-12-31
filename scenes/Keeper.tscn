@@ -1,0 +1,273 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="Script" path="res://game/keeper.gd" id="1_keeper"]
+[ext_resource type="Script" path="res://game/keeper_figure.gd" id="2_figure"]
+[ext_resource type="Material" path="res://materials/coat.tres" id="3_coat"]
+[ext_resource type="Material" path="res://materials/skin.tres" id="4_skin"]
+[ext_resource type="Material" path="res://materials/dark_cloth.tres" id="5_dark"]
+[ext_resource type="Material" path="res://materials/scarf.tres" id="6_scarf"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="7_wood"]
+[ext_resource type="Material" path="res://materials/stone.tres" id="8_stone"]
+[ext_resource type="Material" path="res://materials/flame_outer.tres" id="9_flame_outer"]
+[ext_resource type="Material" path="res://materials/flame_inner.tres" id="10_flame_inner"]
+
+[sub_resource type="CapsuleShape3D" id="body_shape"]
+radius = 0.34
+height = 1.7
+
+[sub_resource type="CylinderMesh" id="leg"]
+top_radius = 0.085
+bottom_radius = 0.07
+height = 0.8
+radial_segments = 6
+rings = 0
+
+[sub_resource type="BoxMesh" id="boot"]
+size = Vector3(0.16, 0.13, 0.28)
+
+[sub_resource type="CylinderMesh" id="coat"]
+top_radius = 0.2
+bottom_radius = 0.33
+height = 1.0
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="shoulders"]
+top_radius = 0.17
+bottom_radius = 0.24
+height = 0.26
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="arm"]
+top_radius = 0.075
+bottom_radius = 0.065
+height = 0.6
+radial_segments = 6
+rings = 0
+
+[sub_resource type="SphereMesh" id="hand"]
+radius = 0.065
+height = 0.13
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="head"]
+radius = 0.15
+height = 0.3
+radial_segments = 8
+rings = 5
+
+[sub_resource type="CylinderMesh" id="cap"]
+top_radius = 0.13
+bottom_radius = 0.165
+height = 0.14
+radial_segments = 8
+rings = 0
+
+[sub_resource type="BoxMesh" id="brim"]
+size = Vector3(0.24, 0.03, 0.12)
+
+[sub_resource type="TorusMesh" id="scarf"]
+inner_radius = 0.1
+outer_radius = 0.2
+rings = 8
+ring_segments = 5
+
+[sub_resource type="BoxMesh" id="scarf_tail"]
+size = Vector3(0.12, 0.42, 0.04)
+
+[sub_resource type="CylinderMesh" id="stick"]
+top_radius = 0.035
+bottom_radius = 0.03
+height = 0.7
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="brand_flame"]
+top_radius = 0.0
+bottom_radius = 0.12
+height = 0.38
+radial_segments = 5
+rings = 0
+
+[sub_resource type="CylinderMesh" id="brand_flame_inner"]
+top_radius = 0.0
+bottom_radius = 0.07
+height = 0.24
+radial_segments = 5
+rings = 0
+
+[sub_resource type="BoxMesh" id="axe_head"]
+size = Vector3(0.2, 0.14, 0.04)
+
+[sub_resource type="BoxMesh" id="pick_head"]
+size = Vector3(0.42, 0.06, 0.06)
+
+[node name="Keeper" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+floor_max_angle = 0.82
+floor_snap_length = 0.4
+script = ExtResource("1_keeper")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.85, 0)
+shape = SubResource("body_shape")
+
+[node name="Figure" type="Node3D" parent="."]
+script = ExtResource("2_figure")
+wood_material = ExtResource("7_wood")
+stone_material = ExtResource("8_stone")
+
+[node name="Hips" type="Node3D" parent="Figure"]
+position = Vector3(0, 0.92, 0)
+
+[node name="LegL" type="Node3D" parent="Figure/Hips"]
+position = Vector3(0.11, 0, 0)
+
+[node name="Leg" type="MeshInstance3D" parent="Figure/Hips/LegL"]
+position = Vector3(0, -0.4, 0)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("5_dark")
+
+[node name="Boot" type="MeshInstance3D" parent="Figure/Hips/LegL"]
+position = Vector3(0, -0.85, -0.05)
+mesh = SubResource("boot")
+surface_material_override/0 = ExtResource("5_dark")
+
+[node name="LegR" type="Node3D" parent="Figure/Hips"]
+position = Vector3(-0.11, 0, 0)
+
+[node name="Leg" type="MeshInstance3D" parent="Figure/Hips/LegR"]
+position = Vector3(0, -0.4, 0)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("5_dark")
+
+[node name="Boot" type="MeshInstance3D" parent="Figure/Hips/LegR"]
+position = Vector3(0, -0.85, -0.05)
+mesh = SubResource("boot")
+surface_material_override/0 = ExtResource("5_dark")
+
+[node name="Body" type="Node3D" parent="Figure"]
+position = Vector3(0, 0.92, 0)
+
+[node name="Coat" type="MeshInstance3D" parent="Figure/Body"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("coat")
+surface_material_override/0 = ExtResource("3_coat")
+
+[node name="Shoulders" type="MeshInstance3D" parent="Figure/Body"]
+position = Vector3(0, 0.78, 0)
+mesh = SubResource("shoulders")
+surface_material_override/0 = ExtResource("3_coat")
+
+[node name="Scarf" type="MeshInstance3D" parent="Figure/Body"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("scarf")
+surface_material_override/0 = ExtResource("6_scarf")
+
+[node name="ScarfTail" type="Node3D" parent="Figure/Body"]
+position = Vector3(0.08, 0.92, 0.14)
+rotation = Vector3(0.3, 0, 0)
+
+[node name="Tail" type="MeshInstance3D" parent="Figure/Body/ScarfTail"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("scarf_tail")
+surface_material_override/0 = ExtResource("6_scarf")
+
+[node name="Head" type="Node3D" parent="Figure/Body"]
+position = Vector3(0, 1.08, 0)
+
+[node name="Face" type="MeshInstance3D" parent="Figure/Body/Head"]
+mesh = SubResource("head")
+surface_material_override/0 = ExtResource("4_skin")
+
+[node name="Cap" type="MeshInstance3D" parent="Figure/Body/Head"]
+position = Vector3(0, 0.1, 0.01)
+mesh = SubResource("cap")
+surface_material_override/0 = ExtResource("5_dark")
+
+[node name="Brim" type="MeshInstance3D" parent="Figure/Body/Head"]
+position = Vector3(0, 0.05, -0.16)
+mesh = SubResource("brim")
+surface_material_override/0 = ExtResource("5_dark")
+
+[node name="ArmL" type="Node3D" parent="Figure/Body"]
+position = Vector3(0.27, 0.82, 0)
+
+[node name="Arm" type="MeshInstance3D" parent="Figure/Body/ArmL"]
+position = Vector3(0, -0.3, 0)
+mesh = SubResource("arm")
+surface_material_override/0 = ExtResource("3_coat")
+
+[node name="Hand" type="MeshInstance3D" parent="Figure/Body/ArmL"]
+position = Vector3(0, -0.62, 0)
+mesh = SubResource("hand")
+surface_material_override/0 = ExtResource("4_skin")
+
+[node name="ArmR" type="Node3D" parent="Figure/Body"]
+position = Vector3(-0.27, 0.82, 0)
+
+[node name="Arm" type="MeshInstance3D" parent="Figure/Body/ArmR"]
+position = Vector3(0, -0.3, 0)
+mesh = SubResource("arm")
+surface_material_override/0 = ExtResource("3_coat")
+
+[node name="Hand" type="MeshInstance3D" parent="Figure/Body/ArmR"]
+position = Vector3(0, -0.62, 0)
+mesh = SubResource("hand")
+surface_material_override/0 = ExtResource("4_skin")
+
+[node name="Brand" type="Node3D" parent="Figure/Body/ArmR"]
+visible = false
+position = Vector3(0, -0.64, 0)
+
+[node name="Stick" type="MeshInstance3D" parent="Figure/Body/ArmR/Brand"]
+position = Vector3(0, -0.15, 0)
+mesh = SubResource("stick")
+surface_material_override/0 = ExtResource("7_wood")
+
+[node name="Flame" type="MeshInstance3D" parent="Figure/Body/ArmR/Brand"]
+position = Vector3(0, -0.62, 0)
+rotation = Vector3(3.14159, 0, 0)
+mesh = SubResource("brand_flame")
+surface_material_override/0 = ExtResource("9_flame_outer")
+
+[node name="FlameInner" type="MeshInstance3D" parent="Figure/Body/ArmR/Brand"]
+position = Vector3(0, -0.58, 0)
+rotation = Vector3(3.14159, 0, 0)
+mesh = SubResource("brand_flame_inner")
+surface_material_override/0 = ExtResource("10_flame_inner")
+
+[node name="Stack" type="Node3D" parent="Figure/Body"]
+position = Vector3(0, 0.42, -0.42)
+
+[node name="Tools" type="Node3D" parent="Figure/Body"]
+position = Vector3(0, 0.55, 0.3)
+
+[node name="Axe" type="Node3D" parent="Figure/Body/Tools"]
+visible = false
+transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, 0.05, 0, 0)
+
+[node name="Handle" type="MeshInstance3D" parent="Figure/Body/Tools/Axe"]
+mesh = SubResource("stick")
+surface_material_override/0 = ExtResource("7_wood")
+
+[node name="Head" type="MeshInstance3D" parent="Figure/Body/Tools/Axe"]
+position = Vector3(0.08, 0.3, 0)
+mesh = SubResource("axe_head")
+surface_material_override/0 = ExtResource("8_stone")
+
+[node name="Pick" type="Node3D" parent="Figure/Body/Tools"]
+visible = false
+transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.05, 0, 0.04)
+
+[node name="Handle" type="MeshInstance3D" parent="Figure/Body/Tools/Pick"]
+mesh = SubResource("stick")
+surface_material_override/0 = ExtResource("7_wood")
+
+[node name="Head" type="MeshInstance3D" parent="Figure/Body/Tools/Pick"]
+position = Vector3(0, 0.32, 0)
+mesh = SubResource("pick_head")
+surface_material_override/0 = ExtResource("8_stone")
